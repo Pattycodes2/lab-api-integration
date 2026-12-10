@@ -1,9 +1,16 @@
 """Main application entry point."""
 import sys
+from config import Config
 from summarizer import NewsSummarizer
  
 def main():
     """Run the news summarizer."""
+    try:
+        Config.validate()
+    except ValueError as e:
+        print(f"Configuration error: {e}")
+        sys.exit(1)
+
     print("="*80)
     print("NEWS SUMMARIZER - Multi-Provider Edition")
     print("="*80)

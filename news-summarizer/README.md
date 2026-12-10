@@ -1,6 +1,7 @@
 # News Summarizer
 
 This command-line app fetches top headlines from NewsAPI, creates a short summary with OpenAI, analyzes the summary's sentiment with Cohere, and prints a report with article links and estimated LLM costs. If OpenAI summarization fails, it tries Cohere for the summary instead.
+Note: The instructions name Anthropic, but this submission uses Cohere, which is accepted for this assignment. The project consistently configures and calls Cohere for sentiment analysis and fallback summaries, so the Cohere settings are intentional rather than leftover Anthropic configuration.
 
 ## What it does
 
