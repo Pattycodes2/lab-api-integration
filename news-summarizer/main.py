@@ -1,7 +1,6 @@
 """Main application entry point."""
 import sys
-from summarizer import NewsSummarizer, AsyncNewsSummarizer
-import asyncio
+from summarizer import NewsSummarizer
  
 def main():
     """Run the news summarizer."""
@@ -19,38 +18,19 @@ def main():
     except:
         num_articles = 3
     
-    use_async = input("Use async processing? (y/n): ").strip().lower() == 'y'
-    
     print(f"\nFetching {num_articles} articles from category: {category}")
     
     try:
-        if use_async:
-            # Use async version
-            summarizer = AsyncNewsSummarizer()
-            articles = summarizer.news_api.fetch_top_headlines(
-                category=category,
-                max_articles=num_articles
-            )
-            
-            if articles:
-                print(f"\nProcessing {len(articles)} articles concurrently...")
-                results = asyncio.run(
-                    summarizer.process_articles_async(articles, max_concurrent=3)
-                )
-                summarizer.generate_report(results)
+        summarizer = NewsSummarizer()
+        articles = summarizer.news_api.fetch_top_headlines(
+            category=category,
+            max_articles=num_articles
+        )
         
-        else:
-            # Use synchronous version
-            summarizer = NewsSummarizer()
-            articles = summarizer.news_api.fetch_top_headlines(
-                category=category,
-                max_articles=num_articles
-            )
-            
-            if articles:
-                print(f"\nProcessing {len(articles)} articles...")
-                results = summarizer.process_articles(articles)
-                summarizer.generate_report(results)
+        if articles:
+            print(f"\nProcessing {len(articles)} articles...")
+            results = summarizer.process_articles(articles)
+            summarizer.generate_report(results)
         
         print("\n✓ Processing complete!")
     
