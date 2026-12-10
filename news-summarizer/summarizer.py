@@ -42,9 +42,9 @@ Content: {article['content'][:500]}"""  # Limit content length
             print(f"  ✗ OpenAI summarization failed: {e}")
             # Fallback to Cohere for summary
             print("  → Falling back to Cohere for summary...")
-            summary = self.llm_providers.ask_Cohere(summary_prompt)
+            summary = self.llm_providers.ask_cohere(summary_prompt)
         
-        # Step 2: Analyze sentiment with Anthropic or Cohere (better at nuance)
+        # Step 2: Analyze sentiment with Cohere
         try:
             print("  → Analyzing sentiment with Cohere...")
             sentiment_prompt = f"""Analyze the sentiment of this text: "{summary}"
@@ -56,7 +56,7 @@ Provide:
  
 Be concise (2-3 sentences)."""
             
-            sentiment = self.llm_providers.ask_Cohere(sentiment_prompt)
+            sentiment = self.llm_providers.ask_cohere(sentiment_prompt)
             print(f"  ✓ Sentiment analyzed")
         
         except Exception as e:
