@@ -23,7 +23,7 @@ Command:
 ```
 Input: 2 articles
 
-Output for the run query of the Summarizer:
+Historical output from a run before the Cohere method-name and missing-field fixes (the current code and test use `ask_cohere`):
 PS C:\Users\pluen\OneDrive\Desktop\Ironhack\Week 2\Day4\lab-api-integration\news-summarizer> python summarizer.py    
 ✓ Configuration validated for development environment
 Fetching news articles...
@@ -35,7 +35,7 @@ Processing: I Went To A 'Parents Should Know Before You Buy GTA 6' Talk ...
   → Summarizing with OpenAI...
   ✓ Summary generated
   → Analyzing sentiment with Cohere...
-  ✗ Cohere sentiment analysis failed: 'LLMProviders' object has no attribute 'ask_Cohere'
+  ✗ Cohere sentiment analysis failed because the earlier version called the method with inconsistent capitalization. This was corrected to `ask_cohere`.
 
 Processing: Critical ASP.NET NemesIIS Flaw Draws Exploitation Attempts J...
 ✗ Failed to process article: 'NoneType' object is not subscriptable

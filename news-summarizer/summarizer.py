@@ -21,12 +21,27 @@ class NewsSummarizer:
         Returns:
             Dictionary with summary and sentiment
         """
-        print(f"\nProcessing: {article['title'][:60]}...")
+        if not isinstance(article, dict):
+            raise ValueError("Article must be a dictionary")
+
+        # Normalize optional or null News API fields before formatting them.
+        raw_title = article.get("title")
+        description = str(article.get("description") or "")
+        content = str(article.get("content") or "")
+        if not (raw_title or description or content):
+            raise ValueError("Article has no title or text to summarize")
+
+        title = str(raw_title or "Untitled")
+        source = str(article.get("source") or "Unknown")
+        url = str(article.get("url") or "")
+        published_at = str(article.get("published_at") or "Unknown")
+
+        print(f"\nProcessing: {title[:60]}...")
         
         # Prepare text for summarization
-        article_text = f"""Title: {article['title']}
-Description: {article['description']}
-Content: {article['content'][:500]}"""  # Limit content length
+        article_text = f"""Title: {title}
+Description: {description}
+Content: {content[:500]}"""  # Limit content length
         
         # Step 1: Summarize with OpenAI (fast and cheap)
         try:
@@ -65,12 +80,12 @@ Be concise (2-3 sentences)."""
             sentiment = "Unable to analyze sentiment"
         
         return {
-            "title": article['title'],
-            "source": article['source'],
-            "url": article['url'],
+            "title": title,
+            "source": source,
+            "url": url,
             "summary": summary,
             "sentiment": sentiment,
-            "published_at": article['published_at']
+            "published_at": published_at
         }
     
     def process_articles(self, articles):
